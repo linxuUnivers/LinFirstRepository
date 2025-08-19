@@ -1,0 +1,11 @@
+FROM harbor-alpha1.eniot.io/mboss/maintenance-tools-base:tag_v20250513001_dev
+
+WORKDIR /app
+
+ENV THUNDER_SERVICE_CONFIG_DATA=config-data.yaml
+
+COPY . .
+
+EXPOSE 8080
+
+CMD ["bash", "backend_start.sh"]

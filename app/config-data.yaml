@@ -1,0 +1,134 @@
+APP_ID: 5664C0F56DD14A3A8914E2A771C02DDC
+APP_SECRET: RF_8&PXbz2=9KBSI/!?7
+USER_ID: SYS10638
+PLATFORM_HOST: https://platform-uat.envision-io.com
+GET_TOKEN: /apis/token
+URL_LUBAN_CHECKFIX_REC: /apis/pe/luban/sbindluban/checkfix-rec/
+URL_MAXIMO_ITEM: /apis/delivery/maximo/datalakemboss/delivery_maximo_item
+URL_MAXIMO_L_ITEM: /apis/delivery/maximo/datalakemboss/delivery_maximo_l_item
+URL_MAXIMO_JPNUM: /apis/it/eambo/datalakemboss/it_eambo_jobplan
+REDIS_MAXIMO_TTL: 86400
+LUBAN_MAX_LENGTH: 3000
+REDIS_HOST: localhost00
+REDIS_PORT: 6379
+REDIS_USER:
+REDIS_PWD: 
+REDIS_DB: 0
+REDIS_SSL: 0
+REDIS_MAX_CONNECTION: 36
+STATIC_SUPPORT_FORMAT: doc,image,md
+STATIC_HOST: https://mboss-chatbot-backend.b-uat-bj.envision-io.com
+STATIC_URLS: {"doc": "/doc/get?doc_name=", "image": "/image/get?image_name=", "md": "/md/get?md_name="}
+PRC_FILE_SUB_PATH: procfiles
+DB_TYPE: mysql
+DB_HOST: thunder-mydb5abj-nonprod.pe2.cc
+DB_PORT: 3306
+DB_USER: ampp_mboss_multi_agent_uat
+DB_PWD: f0KApyAnj7Jg^5W
+DB_NAME: ampp_mboss_multi_agent_uat
+
+# UAT环境下的QWEN3（更强更完美的）
+MODEL_API_KEY: cc2d6a4f-c46c-403a-8cf1-313c0501a30f
+MODEL_BASE_URL: https://higress-gateway-dev.envisioncn.com/v1
+MODEL_NAME: local-qwen3
+
+## PDC环境下的QWEN3（本地测试）
+#MODEL_API_KEY: sk-xWfNXtfTvgsaHYcIwn8wVLgkMIdqZFB5ntXcM6UilfTGcGnq
+#MODEL_BASE_URL: http://ai-api-pdc1.eniot.io:3000/v1
+#MODEL_NAME: Qwen3-235B-A22B
+
+## PDC环境下的DeepSeek
+#MODEL_API_KEY: sk-xWfNXtfTvgsaHYcIwn8wVLgkMIdqZFB5ntXcM6UilfTGcGnq
+#MODEL_BASE_URL: http://ai-api-pdc1.eniot.io:3000/v1
+#MODEL_NAME: deepseek-v3
+
+agents:
+  LocalSubAgent01:
+    name: LocalSubAgent01
+    description: 不优先适用此agent，当用户提问适用其他agent回答都不合适时，才使用此agent，检修助手-单轮问答，检修手册、检修指导、故障树、故障现象、适用范围、故障逻辑、检查方法、判定标准、工具、图纸、优秀案例、基于故障概率的检查方法时，调用此Agent进行回答
+      #不优先使用此SubAgent，当且仅当其他SubAgent都不适合用于回答用户提问的内容时，才调用此agent进行问题回答，它可以回答的知识包括检修手册、检修指导、故障树、故障现象、适用范围、故障逻辑、检查方法、判定标准、工具、图纸、优秀案例、基于故障概率的检查方法等
+    url_type: http
+    base_url: https://mboss3-agent01.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+  LocalSubAgent02:
+    name: LocalSubAgent02
+    description: 检修助手-故障点问答，当用户提问意图是“故障现象”、“判定标准”、“判断标准”、“故障点”、“鲁班推荐系统故障点”时调用此agent
+    url_type: http
+    base_url: https://mboss3-agent02.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+  LocalSubAgent03:
+    name: LocalSubAgent03
+    description: 检修助手-工具物料备件问答,用户提问意图询问的是“工具”、“备件”、“物料”、“鲁班推荐系统物料备件”时调用此agent
+    url_type: http
+    base_url: https://mboss3-agent03.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+  LocalSubAgent04:
+    name: LocalSubAgent04
+    description: 检修助手-指导手册链接问答，当用户的提问是关于检修手册、检修指导、检修手册等其他相类似的词或短语时，调用此agent回答，只返回对应检修手册的http链接
+    url_type: http
+    base_url: https://mboss3-agent04.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+  LocalSubAgent05:
+    name: LocalSubAgent05
+    description: 检修助手-检查方法问答，当用户提问涉及到检查方法、排查方法、基于故障概率的检查方法、基于故障概率的排查方法（或其他类似的表述）时，调用此agent进行问题回答
+    url_type: http
+    base_url: https://mboss3-agent05.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+  LocalSubAgent06:
+    name: LocalSubAgent06
+    description: 检修助手-故障树和图纸问答，当用户提问涉及到故障树、图纸等图片问答时，调用此agent进行问答
+    url_type: http
+    base_url: https://mboss3-agent06.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+  LocalSubAgent07:
+    name: LocalSubAgent07
+    description: 检修助手-范围逻辑问答，当用户提问涉及“适用范围”、“故障逻辑”或相关内容时，调用此agent进行问题回答
+    url_type: http
+    base_url: https://mboss3-agent07.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+  LocalSubAgent08:
+    name: LocalSubAgent08
+    description: 检修助手-优秀案例问答，当用户提问涉及“优秀案例”或相关内容时，调用此agent进行问题回答
+    url_type: http
+    base_url: https://mboss3-agent08.b-uat-bj.envision-io.com
+    timeout: 30000
+    endpoint_path: /chat
+    endpoint_method: POST
+
+storage:
+  mysql:
+    connection:
+        host: thunder-mydb5abj-nonprod.pe2.cc
+        port: 3306
+        user: ampp_mboss_multi_agent_uat
+        password: "f0KApyAnj7Jg^5W"
+        database: ampp_mboss_multi_agent_uat
+#  mysql:
+#    connection:
+#      host: 10.65.103.19
+#      port: 3306
+#      user: root
+#      password: "123456"
+#      database: multi_agent
+    pool:
+      min_connections: 1
+      max_connections: 5
+      connection_timeout: 30
+      idle_timeout: 60
+    retry:
+      max_attempts: 3
+      retry_delay: 1

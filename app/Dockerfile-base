@@ -1,0 +1,8 @@
+FROM python:3.9.10-slim
+
+WORKDIR /app
+COPY ./requirements.txt ./requirements.txt
+
+RUN  sed -i 's/deb.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list &&  sed -i 's/security.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list  && \
+      apt-get update && apt-get install -y procps curl iputils-ping vim telnet python3-dev default-libmysqlclient-dev build-essential pkg-config \
+      && pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
